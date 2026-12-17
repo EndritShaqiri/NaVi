@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "navisec"
+version = "0.1.0"
+description = "Reproducible data and training pipeline for Navi-Sec-9B"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+data = ["datasets>=4,<5", "huggingface-hub>=0.35,<2"]
+train = ["torch>=2.5", "transformers>=5.2,<6", "trl>=0.29,<2", "peft>=0.18,<1", "accelerate>=1.10,<2", "safetensors>=0.6,<1"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+include = ["navisec*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
